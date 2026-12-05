@@ -47,6 +47,8 @@ These decisions were selected with the user and must not be reopened without a c
 | Currency | USD, EGP, SAR, AED using documented fixed demo exchange rates |
 | Delivery process | Full design specification, then implementation plan, then implementation in reviewable chunks |
 | System diagrams | All seven diagrams in the updated SRS accepted unchanged; reconcile implementation detail with them |
+| Brand mark | Locked neural-flight C: original silhouette and size, -38° neural tilt, 4% aircraft enlargement, internal-neuron connection to the aircraft tail |
+| Motion | Approved themed controls, transitions, chart animation, and interaction feedback from the updated screen preview |
 
 Use a complete, consistent design system. No emoji, sparkle icons, decorative AI motifs, invented confidence scores, or generic AI marketing language. Use icons only when they communicate an action, navigation destination, or state. A prediction heading can simply say **Price forecast**.
 
@@ -419,11 +421,13 @@ Proposed tokens:
 
 Define tokens once in the Tailwind/shadcn theme. Use the same Button, Input, Select, Dialog, Sheet, Checkbox, Tabs, Badge, Table, Tooltip, and feedback patterns across modules. Build custom travel layouts from these components rather than mixing UI libraries. Avoid pill-shaped decoration for ordinary text. Do not rely on color or an icon alone to convey a recommendation.
 
-The IFBA brand mark must combine flight with intelligence: a price-forecast trajectory or monitoring concept. A luggage/suitcase mark is explicitly rejected. Two aircraft-based identity proposals are available in the main-screen review; the final choice remains a user decision. No sparkle or generic AI motif is permitted.
+The IFBA brand mark is **locked: Neural flight C**, as approved on 5 December 2026. Preserve the original neural silhouette and overall scale, the -38° neural tilt, the aircraft's 4% enlargement, and the single internal-neuron connection to its tail. The canonical vector is [the approved neural-flight mark](./assets/ifba-logo.svg). Use the same geometry across desktop/mobile headers, account surfaces, and other brand placements; color may follow the approved light/dark surfaces. Do not substitute a suitcase, another concept, or a reshaped brain. No sparkle or generic AI motif is permitted.
 
 The component kit owns visual styling and interactions. shadcn supplies behavior/accessibility primitives; its stock theme is not the product design. Use themed searchable airport pickers, calendar/date controls, passenger/class selection, and consistent focus, hover, pressed, selected, disabled, error, loading, and success states. The screen preview includes an initial custom control and motion demonstration; production components must use the actual chosen React kit rather than copying prototype DOM manipulation.
 
 Motion communicates state changes: 160–220ms menus and button states, 250–380ms screen/list transitions, and 600–850ms forecast updates where useful. Provide pending feedback for search/refresh, animate changed chart geometry and values, and acknowledge tracking and notification changes. Avoid continuous decorative motion, artificial delays in the working app, and replaying whole-page entrances for every small state update. Respect `prefers-reduced-motion` and preserve keyboard focus through updates.
+
+The user explicitly approved the improved motion demonstrated in the main-screen preview. Carry that interaction quality into the production React UI kit as a delivery requirement, including hover/pressed states, menu/calendar entry, screen/card transitions, forecast update feedback, and tracking acknowledgement.
 
 ### 11.2 Screen inventory
 
