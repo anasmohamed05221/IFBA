@@ -244,4 +244,8 @@ Chunks 2 and 3 provide the primary search/intelligence demonstration early. Chun
 
 Keep each chunk focused and reviewable. When a failed check exposes a defect in the current chunk, fix and rerun the relevant check before proceeding. Do not sacrifice isolation, correct baselines, or persistence to accelerate a visual demo. Avoid spending time on infrastructure excluded by the agreed local-first scope.
 
-The next action after specification/plan approval is Chunk 1, not a new framework decision or a broad questionnaire.
+## 12. Delivery status — 5 December 2026
+
+Chunks 1–6 are implemented: local app/runtime and migrations; flight search/comparison; booking intelligence; accounts/preferences/recovery; monitoring/notifications; and persistent scoped demo controls. Chunk 7 has passing API/data integration checks, a passing production build, and executed Safari flows. The remaining viewport matrix and production NFR measurements are explicitly outstanding in `docs/verification.md`.
+
+The actual modules are intentionally consolidated: models in `backend/app/database.py`, API routes in `main.py`, shared monitoring in `services.py`, provider/rules in `flights.py`, reference catalog in `schedules.py`. Frontend navigation uses URL hashes. Run `./start.sh` for the combined local app. See README and the documentation under `docs/` for presentation steps and exact simulation boundaries.

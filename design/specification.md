@@ -1,6 +1,6 @@
 # IFBA Technical Design Specification
 
-Status: technical baseline reconciled with the accepted SRS diagrams; functional implementation not started.
+Status: implemented academic demonstration; verification evidence and remaining limits are recorded in `docs/verification.md`.
 
 Date: 3 December 2026.
 
@@ -590,3 +590,12 @@ At the 5 December 2026 reconciliation, only design previews and preliminary unim
 Final delivery includes the working app, seeded routes/accounts/scenarios, a simple startup command, migration/seed instructions, automated checks, a demo walkthrough, source-and-test traceability, and simulation/limitation documentation. Data reset is an explicit optional command with a confirmation, never a startup side effect.
 
 Completion requires all four functional modules to work together with persistence and user isolation. NFR-01/02 at 500 users, NFR-04 under default HTTP, and NFR-06 monthly availability must retain their actual verification status rather than being checked off to make the matrix look complete.
+
+
+## Delivery reconciliation — 5 December 2026
+
+The application is implemented with the agreed FastAPI, React/TypeScript/Vite, SQLite, owned UI components, Lucide, and Recharts stack. The seven accepted course diagrams remain unchanged. The source is intentionally simpler than the proposed file tree: relational models are together in `backend/app/database.py`; route handlers are in `main.py`; shared monitoring/intelligence logic is in `services.py`; deterministic provider logic is in `flights.py`; directional reference schedules are in `schedules.py`. React uses hash navigation for the local single-origin build.
+
+Search now covers all 15 corridors between the six airports in both directions, with eight actual airlines and curated service numbers. The schedule catalog is a recurring demonstration fixture, not a current inventory feed. Operating days are simplified to recurring templates; future-day operation is not verified. Low-cost carriers have Economy only, Premium Economy is restricted to DXB–LHR, and available cabins depend on route/operator. Same-carrier hub connections use actual catalog legs and 90–300 minute layovers. Same-day returns require a two-hour destination stay. These realism corrections supersede unrestricted cabin multipliers and generated flight numbers in the initial implementation proposal. Historical tracked snapshots are retained unchanged.
+
+All four functional modules have working API and UI flows. See `docs/traceability.md` for all 29 functional and eight non-functional rows, `docs/flight-data.md` for references, and `docs/verification.md` for the actual executed checks. Monthly availability, 500-user capacity, default HTTP's HTTPS compliance, and the complete viewport matrix remain unverified or partial as stated there.

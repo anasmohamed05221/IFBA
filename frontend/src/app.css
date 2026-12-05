@@ -1,0 +1,1111 @@
+:root {
+  --background: #f5f7f8;
+  --foreground: #24383f;
+  --card: #fff;
+  --card-foreground: #24383f;
+  --primary: #d92e46;
+  --primary-foreground: #fff;
+  --secondary: #e9f3f4;
+  --secondary-foreground: #005e68;
+  --muted-foreground: #65767d;
+  --border: #dde5e8;
+  --ring: #007580;
+  --radius: 7px;
+}
+body {
+  background: var(--page);
+  font-size: 16px;
+}
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.page-content {
+  flex: 1;
+  min-height: 65vh;
+  animation: page-enter 0.3s ease-out;
+}
+.brand-logo {
+  height: 40px;
+  width: 40px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.btn {
+  font-size: 14px;
+  font-weight: 600;
+}
+.btn.primary,
+.search-button {
+  background: #d92e46;
+  border-color: #d92e46;
+}
+.header-tools .btn.demo-trigger {
+  color: #d6e9ed;
+  font-size: 12px;
+  padding-inline: 4px;
+}
+.site-nav {
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+.site-nav button {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.btn,
+.search-button,
+.destination,
+.flight-card,
+.track-card,
+.sort-tabs button,
+.site-nav button {
+  transition:
+    background-color 0.18s,
+    border-color 0.18s,
+    box-shadow 0.2s,
+    transform 0.2s,
+    opacity 0.2s;
+}
+.btn:hover,
+.search-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px #00334216;
+}
+.btn:active,
+.search-button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.flight-card:hover {
+  border-color: #aac7cf;
+  box-shadow: 0 8px 25px #0033420b;
+}
+.destination:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #00334212;
+}
+.flight-card,
+.track-card,
+.notification {
+  animation: card-enter 0.35s ease-out;
+}
+.flight-card:nth-of-type(2),
+.track-card:nth-of-type(2) {
+  animation-delay: 50ms;
+}
+.search-fields:focus-within {
+  box-shadow: 0 0 0 3px #c1e7e540;
+}
+.site-nav button:hover {
+  color: #fff;
+}
+.sort-tabs button:hover {
+  background: #f0f7f8;
+}
+.search-wrap {
+  position: relative;
+  z-index: 4;
+}
+.search-tab {
+  margin-top: 0;
+}
+.airport-entry {
+  overflow: visible;
+}
+.airport-fields,
+.date-fields,
+.people-fields {
+  overflow: visible;
+  position: relative;
+}
+.airport-fields .airport-entry:first-child {
+  border-radius: 5px 5px 0 0;
+}
+.airport-fields .airport-entry:last-child {
+  border-radius: 0 0 5px 5px;
+}
+.search-options {
+  flex-wrap: wrap;
+}
+.select-root {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.kit-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: #34474e;
+  min-height: 37px;
+  width: 100%;
+  font-size: 15px;
+  text-align: left;
+  padding: 0;
+}
+.kit-select > span {
+  overflow-wrap: anywhere;
+}
+.kit-select svg {
+  flex-shrink: 0;
+  color: #79929a;
+}
+.people-fields > .select-root > .kit-select {
+  min-height: 57px;
+  padding: 12px;
+}
+.people-fields > .select-root:first-child {
+  border-bottom: 1px solid #b9cdd3;
+}
+.kit-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: max(100%, 290px);
+  max-width: min(330px, calc(100vw - 36px));
+  max-height: 360px;
+  overflow: auto;
+  background: white;
+  border: 1px solid #d4e1e6;
+  border-radius: 8px;
+  box-shadow: 0 12px 35px #00334225;
+  padding: 8px;
+  color: #334b56;
+  z-index: 60;
+  animation: menu-enter 0.16s ease-out;
+}
+.popover-caption {
+  font-size: 12px;
+  color: #6a828c;
+  padding: 8px 9px 13px;
+}
+.kit-airport-search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid #bbd2d9;
+  border-radius: 5px;
+  padding: 9px;
+  margin: 0 4px 7px;
+}
+.kit-airport-search input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+}
+.kit-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: white;
+  text-align: left;
+  padding: 12px 10px;
+  font-size: 14px;
+  border-radius: 5px;
+  color: #344e59;
+}
+.kit-option:hover,
+.kit-option:focus-visible {
+  background: #eff6f7;
+}
+.kit-option[aria-selected="true"] {
+  background: #e5f1f2;
+  color: #006b76;
+}
+.kit-option svg {
+  flex-shrink: 0;
+}
+.date-picker {
+  position: relative;
+  min-width: 0;
+}
+.date-picker .date-tile {
+  width: 100%;
+  min-height: 114px;
+  border: 0;
+  border-right: 1px solid #bbccd3;
+  background: white;
+  color: #34474e;
+  border-radius: 0;
+  cursor: pointer;
+}
+.date-picker:last-child .date-tile {
+  border-right: 0;
+}
+.date-tile:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.date-picker .kit-popover {
+  width: 315px;
+}
+.date-picker:last-child .kit-popover {
+  left: auto;
+  right: 0;
+}
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 3px 13px;
+}
+.calendar-header strong {
+  font-size: 14px;
+}
+.calendar-header .btn {
+  min-height: 31px;
+  min-width: 31px;
+  padding: 6px;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 3px;
+}
+.calendar-grid .weekday {
+  text-align: center;
+  font-size: 11px;
+  color: #80959e;
+  padding: 7px 0;
+}
+.calendar-day {
+  min-height: 34px;
+  background: white;
+  border: 0;
+  border-radius: 5px;
+  color: #38545f;
+  font-size: 13px;
+}
+.calendar-day:hover {
+  background: #e4f1f1;
+}
+.calendar-day.selected {
+  background: #007580;
+  color: white;
+}
+.calendar-day:disabled {
+  color: #bdc9cf;
+  opacity: 1;
+}
+.form-field .kit-select {
+  border: 1px solid #ccd8de;
+  min-height: 45px;
+  padding: 11px;
+  border-radius: 5px;
+  background: white;
+}
+.form-field {
+  font-size: 14px;
+}
+.form-field input {
+  font-size: 16px;
+}
+.form-field input:disabled {
+  background: #f3f6f7;
+  color: #6a808b;
+}
+.form-row {
+  min-width: 0;
+}
+.filters {
+  position: relative;
+  z-index: 5;
+}
+.filters .kit-select {
+  font-size: 13px;
+  border: 1px solid #d8e3e7;
+  padding: 8px;
+  border-radius: 5px;
+}
+.filters .kit-popover {
+  width: 230px;
+  max-width: calc(100vw - 50px);
+}
+.filters h3 {
+  font-size: 16px;
+}
+.filters > .row .btn {
+  min-height: 24px;
+  font-size: 12px;
+  padding: 0;
+}
+.check-row > span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.hour-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+.hour-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  color: #67808a;
+}
+.hour-filters input {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid #d4dfe4;
+  border-radius: 4px;
+  padding: 5px 7px;
+  background: white;
+}
+.summary-route {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.summary-details {
+  line-height: 1.6;
+}
+.page-heading > .desktop-only > .select-root {
+  min-width: 210px;
+}
+.page-heading > .desktop-only .kit-select {
+  background: white;
+  border: 1px solid #d6e1e5;
+  padding: 9px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.page-heading > .desktop-only .kit-popover {
+  left: auto;
+  right: 0;
+}
+.journey-label {
+  font-size: 11px;
+  color: #6f858e;
+  margin-bottom: 9px;
+}
+.time sup {
+  font-size: 11px;
+  color: #8b6973;
+  margin-left: 3px;
+}
+.flight-price strong {
+  font-size: 25px;
+  white-space: nowrap;
+}
+.flight-card {
+  grid-template-columns: minmax(0, 1fr) 190px;
+}
+.flight-price .btn {
+  white-space: normal;
+  line-height: 1.4;
+}
+.flight-footer .compare-check {
+  font-size: 12px;
+}
+.flight-footer .compare-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: #007580;
+}
+.form-error {
+  background: #fff0f0;
+  color: #9b2f3c;
+  padding: 12px;
+  border: 1px solid #f1d2d7;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.form-success {
+  background: #edf6f1;
+  color: #27634a;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.startup-loading,
+.startup-error {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.startup-loading {
+  background: var(--navy);
+  color: #e2eff2;
+}
+.startup-loading .brand-logo {
+  width: 67px;
+  height: 67px;
+}
+.startup-loading p {
+  font-size: 14px;
+}
+.startup-error h1 {
+  font-size: 26px;
+}
+.empty-state {
+  text-align: center;
+  padding: 48px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.empty-state > svg {
+  color: #7d9ba7;
+}
+.empty-state h3 {
+  font-size: 21px;
+}
+.empty-state p {
+  max-width: 500px;
+  color: #647d88;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.empty-state > .row {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.loading-cards {
+  display: grid;
+  gap: 20px;
+}
+.skeleton-flight {
+  padding: 28px;
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+.skeleton-flight > div {
+  height: 27px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #eaf0f2, #f7f9fa, #eaf0f2);
+  background-size: 200%;
+  animation: shimmer 1.2s linear infinite;
+}
+.skeleton-flight > div:first-child {
+  width: 35%;
+}
+.skeleton-flight > div:last-child {
+  width: 70%;
+}
+.skeleton-chart {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(90deg, #edf3f5, #fff, #edf3f5);
+  background-size: 200%;
+  animation: shimmer 1.2s linear infinite;
+  color: #6b8792;
+  font-size: 14px;
+  border-radius: 5px;
+}
+.responsive-chart {
+  height: 285px;
+  width: 100%;
+  min-width: 0;
+}
+.legend {
+  padding: 0;
+  margin-top: 12px;
+}
+.legend i {
+  display: block;
+}
+.historical-chart {
+  opacity: 0.55;
+}
+.forecast-card.refreshing .responsive-chart {
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+.recommendation-box.unavailable,
+.track-advice.unavailable {
+  background: #f4f3ee;
+  border-color: #e7e1d3;
+  color: #80632e;
+}
+.recommendation-box.unavailable .advice,
+.recommendation-box.unavailable p {
+  color: #80632e;
+}
+.recommendation-box.buy-now {
+  background: #edf4f9;
+  border-color: #dbe8f1;
+}
+.recommendation-box.buy-now .advice,
+.recommendation-box.buy-now p {
+  color: #25637e;
+}
+.advice svg {
+  flex-shrink: 0;
+}
+.is-refreshing svg,
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+.chart-note svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.segment-carrier {
+  font-size: 12px;
+  color: #6c838c;
+  margin: 12px 0 15px 50px;
+}
+.segment-info {
+  min-height: 119px;
+}
+.segment-info strong {
+  line-height: 1.5;
+}
+.segment-rail .rail {
+  min-height: 65px;
+  flex: 1;
+}
+.layover {
+  font-size: 12px;
+  background: #eef3f5;
+  color: #67828e;
+  padding: 11px;
+  margin-block: 18px;
+  border-radius: 4px;
+}
+.track-history {
+  font-size: 12px;
+  padding: 15px 23px 0;
+  color: #8b6c3b;
+}
+.track-route {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.track-prices strong {
+  font-size: 27px;
+}
+.track-footer .btn {
+  white-space: nowrap;
+}
+.notice-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.notices {
+  overflow: hidden;
+}
+.notification {
+  animation: card-enter 0.25s ease-out;
+}
+.notice-body {
+  min-width: 0;
+}
+.notice-action {
+  text-align: left;
+}
+.grid-airlines {
+  line-height: 1.7;
+}
+.account-form > .btn.quiet {
+  padding-left: 0;
+  margin-top: 12px;
+}
+.account-form > .muted {
+  margin-top: 9px;
+}
+.text-button {
+  border: 0;
+  background: transparent;
+  color: #007580;
+  text-decoration: underline;
+  padding: 0;
+  font-size: inherit;
+}
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: #002f4190;
+  z-index: 90;
+  backdrop-filter: blur(3px);
+  animation: fade-in 0.18s ease-out;
+}
+.dialog-content {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 91;
+  background: white;
+  border: 1px solid #dce6ea;
+  border-radius: 10px;
+  padding: 26px;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  box-shadow: 0 20px 70px #00334240;
+  animation: dialog-in 0.2s ease-out;
+}
+.dialog-content > .row {
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.dialog-content h2 {
+  font-size: 23px;
+  line-height: 1.4;
+}
+.dialog-content > .muted {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.dialog-wide {
+  width: min(1150px, calc(100vw - 32px));
+}
+.dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 24px;
+}
+.auth-form > .btn {
+  width: 100%;
+}
+.demo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 25px;
+}
+.demo-form .help-strip {
+  margin: 0;
+  font-size: 12px;
+}
+.demo-form > .small {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.demo-form .kit-popover {
+  width: 100%;
+}
+.comparison {
+  grid-template-columns: repeat(var(--compare-count, 2), minmax(0, 1fr));
+  gap: 16px;
+}
+.comparison article {
+  padding: 15px;
+  min-width: 0;
+}
+.comparison h3 {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.comparison dd {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.comparison-price {
+  font-size: 24px !important;
+}
+.comparison .btn {
+  width: 100%;
+  padding: 9px 4px;
+  font-size: 12px;
+  margin-top: 15px;
+}
+.comparison .btn.quiet {
+  margin-top: 2px;
+}
+.comparison dt {
+  min-height: 29px;
+  margin-top: 18px;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  line-height: 1.5;
+  animation: toast-in 0.2s ease-out;
+}
+.toast button {
+  background: transparent;
+  border: 0;
+  color: #c5e0e7;
+  padding: 3px;
+}
+.toast svg {
+  width: 17px;
+  height: 17px;
+}
+.pad {
+  padding: 15px;
+}
+.mobile-sort {
+  display: none;
+}
+.site-footer {
+  margin-top: 40px;
+}
+.site-footer .wrap {
+  align-items: center;
+}
+.help-strip svg {
+  flex-shrink: 0;
+}
+.purchase-summary strong {
+  font-size: 17px;
+}
+.recommendation-box {
+  gap: 12px;
+}
+.recommendation-box .advice {
+  font-size: 21px;
+}
+.saving strong {
+  font-size: 29px;
+}
+@keyframes page-enter {
+  from {
+    opacity: 1;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes card-enter {
+  from {
+    opacity: 1;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes menu-enter {
+  from {
+    opacity: 0.2;
+    translate: 0 -4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0.1;
+    translate: 0 7px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0.2;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: 200%;
+  }
+}
+@media (min-width: 1450px) {
+  .date-picker .date-tile {
+    min-height: 126px;
+  }
+  .people-fields > .select-root > .kit-select {
+    min-height: 63px;
+  }
+}
+@media (max-width: 1100px) {
+  .flight-card {
+    grid-template-columns: minmax(0, 1fr) 155px;
+  }
+  .flight-price strong {
+    font-size: 22px;
+  }
+  .flight-header {
+    font-size: 12px;
+  }
+  .intelligence-grid {
+    grid-template-columns: minmax(0, 1fr) 255px;
+  }
+  .purchase-summary strong {
+    font-size: 15px;
+  }
+  .recommendation-box .advice {
+    font-size: 18px;
+  }
+  .saving strong {
+    font-size: 25px;
+  }
+  .site-nav {
+    gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .header-tools {
+    gap: 7px;
+  }
+  .header-tools .btn.demo-trigger {
+    font-size: 0;
+    padding: 7px;
+  }
+  .header-tools .btn.demo-trigger svg {
+    width: 18px;
+    height: 18px;
+  }
+  .brand-logo {
+    width: 35px;
+    height: 35px;
+  }
+  .site-nav {
+    gap: 18px;
+    overflow-x: visible;
+    flex-wrap: wrap;
+  }
+  .site-nav button {
+    font-size: 12px;
+  }
+  .site-nav button:last-child {
+    display: flex;
+  }
+  .date-picker .date-tile {
+    min-height: 101px;
+  }
+  .date-picker .kit-popover {
+    width: 290px;
+  }
+  .people-fields > .select-root {
+    width: 50%;
+  }
+  .people-fields > .select-root:first-child {
+    border-bottom: 0;
+    border-right: 1px solid #b9cdd3;
+  }
+  .people-fields > .select-root > .kit-select {
+    min-height: 49px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .airport-entry .select-root > .kit-popover {
+    max-width: calc(100vw - 66px);
+  }
+  .people-fields > .select-root:last-child .kit-popover {
+    left: auto;
+    right: 0;
+  }
+  .flight-card {
+    grid-template-columns: 1fr;
+  }
+  .flight-price strong {
+    font-size: 25px;
+  }
+  .flight-header {
+    font-size: 13px;
+  }
+  .flight-footer .compare-check {
+    font-size: 12px;
+  }
+  .responsive-chart {
+    height: 235px;
+  }
+  .forecast-card .header {
+    flex-wrap: wrap;
+  }
+  .forecast-card .header .btn {
+    min-height: 34px;
+    font-size: 11px;
+  }
+  .recommendation-box .advice {
+    font-size: 16px;
+  }
+  .recommendation-box p {
+    font-size: 12px;
+  }
+  .saving strong {
+    font-size: 22px;
+  }
+  .saving span {
+    font-size: 10px;
+  }
+  .purchase-summary strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .chart-note {
+    font-size: 11px;
+  }
+  .side-column .sidebar-card > .btn {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .sidebar-price {
+    font-size: 26px;
+  }
+  .segment-info strong {
+    font-size: 13px;
+  }
+  .segment-info small {
+    font-size: 11px;
+  }
+  .segment-carrier {
+    margin-left: 45px;
+  }
+  .track-footer {
+    flex-wrap: wrap;
+  }
+  .notice-actions {
+    margin-left: 48px;
+    flex-direction: row;
+    gap: 18px;
+  }
+  .notice-actions .notice-action {
+    margin: 0;
+  }
+  .notification {
+    gap: 12px;
+  }
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+  .comparison dt {
+    min-height: 0;
+  }
+  .comparison article {
+    padding: 20px;
+  }
+  .dialog-content {
+    padding: 20px;
+  }
+  .dialog-content h2 {
+    font-size: 21px;
+  }
+  .site-footer .wrap {
+    align-items: flex-start;
+  }
+  .track-history {
+    padding-inline: 20px;
+  }
+  .mobile-sort {
+    display: block;
+    margin: 0 0 15px;
+  }
+  .mobile-sort .kit-select {
+    background: white;
+    border: 1px solid #d6e1e5;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 13px;
+  }
+  .empty-state {
+    padding: 35px 18px;
+  }
+  .empty-state h3 {
+    font-size: 19px;
+  }
+  .empty-state p {
+    font-size: 13px;
+  }
+  .account-form .form-field {
+    font-size: 13px;
+  }
+  .track-prices strong {
+    font-size: 24px;
+  }
+  .track-prices .initial strong {
+    font-size: 18px;
+  }
+  .page-heading .desktop-only {
+    display: none;
+  }
+  .site-nav button[data-screen="account"] {
+    display: flex;
+  }
+  .summary-details {
+    max-width: 235px;
+  }
+  .dialog-content .kit-popover {
+    position: relative;
+    top: 5px;
+    margin-bottom: 5px;
+  }
+  .dialog-content .form-field .kit-popover {
+    width: 100%;
+  }
+  .auth-form .form-field input {
+    min-height: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.flight-numbers {
+  color: var(--teal, #075666);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #52676f;
+  max-width: 700px;
+}
