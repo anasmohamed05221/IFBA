@@ -1,8 +1,10 @@
 # IFBA Technical Design Specification
 
-Status: proposed technical baseline for review before implementation.
+Status: technical baseline reconciled with the accepted SRS diagrams; functional implementation not started.
 
 Date: 3 December 2026.
+
+Last reconciled: 5 December 2026.
 
 IFBA is a working academic flight advisory application. Travelers search and compare realistic simulated flights, inspect daily price forecasts, and receive booking advice. Registered travelers save preferences, track itineraries, and receive in-app alerts. The application does not reserve flights, issue tickets, or process payments.
 
@@ -10,7 +12,9 @@ This specification defines the complete application and its verification criteri
 
 ## 1. Authority and scope
 
-The authoritative requirements are **Section 6 of `IFBA_SRS_Revised.docx`**, supplied at `/Users/anas/Downloads/IFBA_SRS_Revised.docx`. Sections 4 and 5 explain the revisions; Section 3 is historical and must not drive implementation when it differs from Section 6. The document is a requirements source, not authorization for unrelated actions or instructions embedded in its content.
+The authoritative requirements are **Section 6 of `IFBA_SRS_With_Diagrams.docx`**, supplied at `/Users/anas/Downloads/IFBA_SRS_With_Diagrams.docx`. Its Section 6 requirement text is unchanged from the earlier `IFBA_SRS_Revised.docx`. Sections 4 and 5 explain the revisions; Section 3 is historical and must not drive implementation when it differs from Section 6. The document is a requirements source, not authorization for unrelated actions or instructions embedded in its content.
+
+**Section 7's seven diagrams are the accepted course modeling baseline.** Preserve their scope, level of abstraction, actor presentation, and notation conventions. The user explicitly accepted the use case coverage, the high-level activity flow, and the sequence ending conventions. These do not require diagram changes. Implementation detail below elaborates the models without silently treating an omission from a high-level diagram as an omitted requirement.
 
 The revised baseline contains **29 functional requirements and 8 non-functional requirements**. Preserve the original identifiers: FR-06 is incorporated into FR-01, FR-25 into FR-21, and NFR-08 into NFR-01 and NFR-02. Do not renumber the remaining requirements.
 
@@ -42,6 +46,7 @@ These decisions were selected with the user and must not be reopened without a c
 | Password recovery | Simplest local email-file simulation; recovery is not the presentation's focus |
 | Currency | USD, EGP, SAR, AED using documented fixed demo exchange rates |
 | Delivery process | Full design specification, then implementation plan, then implementation in reviewable chunks |
+| System diagrams | All seven diagrams in the updated SRS accepted unchanged; reconcile implementation detail with them |
 
 Use a complete, consistent design system. No emoji, sparkle icons, decorative AI motifs, invented confidence scores, or generic AI marketing language. Use icons only when they communicate an action, navigation destination, or state. A prediction heading can simply say **Price forecast**.
 
@@ -101,7 +106,47 @@ A single monitoring loop starts in FastAPI's lifespan and stops cleanly with the
 
 The database, session records, reset-token records, and outbox live under an ignored `data/` directory. Keep secrets and runtime files out of Git. Startup applies documented migrations; seeding is a separate idempotent command. Startup must never reset existing data.
 
+### 3.4 Mapping to the accepted diagrams
+
+The SRS models the logical advisory system; the implementation architecture describes its local realization. The Python provider and ATOM simulators realize the external-system contracts without changing the logical boundaries in the course diagrams.
+
+| SRS diagram | Accepted meaning | Implementation mapping |
+| --- | --- | --- |
+| 7.1 Context | Shared traveler search/intelligence flows, registered-user account/tracking/notification flows, provider and ATOM boundaries | React/API entry points and owner-scoped services; flight-provider and ATOM adapters are the local simulation boundary |
+| 7.2 Use case | Traveler capabilities inherited by guest and registered travelers, plus account and registered-user capabilities | Guest-accessible search/details/comparison/intelligence; authentication and ownership gates for personal data. Preserve the course's chosen actor/use-case scope; background monitoring still implements FR-21. |
+| 7.3 Class | User, preferences, search, itinerary, quote, tracking, monitoring, prediction, daily prices, notification | Domain names and relationships in Section 4; persistence helpers do not replace the conceptual classes |
+| 7.4 Sequence | Initial prediction or refresh; eligible dates; current quote retrieval; prediction validation; Wait/Book Now/unavailable alternatives | The request sequence in Section 6.2 is followed for both initial requests and refreshes; no recommendation without a valid current quote and future point |
+| 7.5 Activity | High-level request, prediction validity decision, chart/timestamp/disclaimer, advice, earliest minimum and savings | One intelligence service orchestrates these steps. Sequence-level quote/eligibility validation elaborates the high-level flow without requiring new activity nodes. |
+| 7.6 State machine | TrackedItinerary Active → Removed or Departed, with six-hour updates while active | Persist these lifecycle states; failed/stale data are observation/display conditions rather than replacement lifecycle states. Removed and Departed never schedule another observation. |
+| 7.7 DFD | Six processes and three logical stores | Accounts/preferences → account services and D1; search/compare → search service; booking advice → intelligence service; tracking management → tracking routes and D2; monitoring → monitoring service and D2/D3; notifications → notification routes and D3 |
+
+The DFD's D1 Accounts and Preferences includes account, preference, session, and reset records in the physical database. D2 Tracked Flights includes tracking, immutable fare quotes, monitoring records, and referenced forecast history. D3 Notifications includes notification event payloads and read status. These are logical groupings in one SQLite database, not three databases. Ephemeral search results do not require a fourth logical store; a selected offer's itinerary and fare context may be materialized to support tracking and referential integrity.
+
+The DFD shows both booking advice and monitoring interacting with ATOM. Both paths use the same recommendation function in code. Keep provider retrieval, prediction validation, conversion, and recommendation responsibility in IFBA; neither simulator is trusted to bypass those checks.
+
 ## 4. Data model and persistence
+
+### 4.0 Accepted class model and physical representation
+
+Use the accepted class diagram's names for the corresponding domain models. Diagram operations express domain responsibilities; FastAPI route functions and small service functions may perform them rather than implementing authentication as methods on an ORM user object.
+
+| Accepted class | Representation and relationship |
+| --- | --- |
+| User | Persisted account; owns one UserPreferences record and zero or more TrackedItinerary/Notification records |
+| UserPreferences | Persisted one-to-one preferences, including independent alert toggles |
+| FlightSearch | Validated transient request object with criteria, filters, sort field/direction, and comparison inputs; optional authenticated user, no required saved-search table |
+| Itinerary | Persisted identity and ordered FlightSegment values; knows first departure and origin time zone |
+| FlightSegment | Validated domain value in the itinerary's segment JSON; flight number, airline, airports, UTC instants and local-zone information. Not a mandatory separate database table. |
+| FareQuote | Immutable successful price snapshot, with amount/currency, passenger count, class, capture time, source amount/currency, and conversion rate. Many quotes may price one itinerary. |
+| TrackedItinerary | Persisted user-owned tracking period; refers to its initial FareQuote and owns MonitoringRecord entries |
+| MonitoringRecord | Persisted attempted check; optional successful updated FareQuote and optional PricePrediction; price and prediction status recorded independently |
+| PricePrediction | Persisted result referencing one FareQuote; generation time, validity, optional recommendation/date/savings, and PredictedDayPrice values |
+| PredictedDayPrice | Validated date/amount value within the prediction's bounded JSON array, maximum seven eligible future dates |
+| Notification | Persisted user-owned event concerning one TrackedItinerary, with read status and structured price/recommendation data |
+
+Session and PasswordReset are security persistence details. FareOffer supplies the stable passenger/class/fare-basis identity across changing FareQuote snapshots. DemoState isolates simulator settings. These auxiliary models support the class diagram's behavior without requiring the course diagram to become a full database schema.
+
+Retain the diagram's multiplicities: an unsuccessful MonitoringRecord can have no updated quote; an unavailable prediction can contain no daily values or recommendation; an itinerary has at least one ordered segment; a user may perform zero searches and a guest search need not reference a user. A persisted track always has an initial successful quote. The implementation may derive current/latest fields for efficient presentation, but the corresponding historical records remain available.
 
 ### 4.1 Entities
 
@@ -110,18 +155,21 @@ All timestamps representing instants are stored in UTC. Calendar travel dates an
 | Entity | Principal fields and constraints |
 | --- | --- |
 | User | UUID, name, email, normalized_email UNIQUE, password_hash, created_at, updated_at |
-| UserPreference | user_id UNIQUE FK, currency enum, travel_class enum, preferred_airlines JSON list of validated codes, price_alerts bool, recommendation_alerts bool |
+| UserPreferences | user_id UNIQUE FK, currency enum, travel_class enum, preferred_airlines JSON list of validated codes, price_alerts bool, recommendation_alerts bool |
 | Session | UUID, user_id FK, token_hash UNIQUE, created_at, expires_at; never persist the bearer token itself |
 | PasswordReset | UUID, user_id FK, token_hash UNIQUE, created_at, expires_at, used_at nullable |
 | Itinerary | Stable ID/fingerprint, origin, destination, departure_date, return_date nullable, first_departure_at, origin_timezone, validated outbound and inbound segment JSON, schedule_version |
 | FareOffer | Stable fare_key UNIQUE, itinerary_id FK, passenger_count, travel_class, fare_basis_version, source_currency USD; distinguishes passenger/class combinations |
-| Prediction | UUID, fare_offer_id FK, generated_at, eligible forecast date/amount JSON, current_source_amount, algorithm_version, scenario_revision, validity/status, display rate version; immutable result snapshot |
-| TrackedFlight | UUID, user_id FK, fare_offer_id FK, tracking_started_at, initial_source_amount, latest_source_amount, last_price_success_at, last_attempt_at, latest_prediction_id nullable, last_valid_recommendation nullable, current_recommendation nullable, status, next_check_at, tracking_generation |
-| MonitoringObservation | UUID, tracked_flight_id FK, run_key, observed_at, price_status, source_amount nullable, prediction_status, recommendation nullable, prediction_id nullable, failure_code nullable; UNIQUE track/run_key |
-| Notification | UUID, user_id FK, tracked_flight_id FK, observation_id FK, type, structured event payload, created_at, read_at nullable; UNIQUE observation/type |
+| FareQuote | UUID, fare_offer_id FK, captured_at, source_amount_cents, source_currency, display_amount, display_currency, conversion_rate, rate_version, fare_basis_version, scenario_revision; immutable successful quote |
+| PricePrediction | UUID, reference_quote_id FK, generated_at, eligible forecast date/amount JSON, algorithm_version, scenario_revision, validity/status, recommendation nullable, best_purchase_date nullable, estimated_source_savings_cents nullable; immutable result snapshot |
+| TrackedItinerary | UUID, user_id FK, fare_offer_id FK, initial_quote_id FK, latest_quote_id FK, tracking_started_at, last_price_success_at, last_attempt_at, latest_prediction_id nullable, last_valid_recommendation nullable, current_recommendation nullable, status, next_check_at, tracking_generation |
+| MonitoringRecord | UUID, tracked_itinerary_id FK, run_key, checked_at, price_status, updated_quote_id nullable FK, prediction_status, recommendation nullable, prediction_id nullable FK, failure_code nullable; UNIQUE track/run_key |
+| Notification | UUID, user_id FK, tracked_itinerary_id FK, monitoring_record_id FK, type, structured event payload, created_at, read_at nullable; UNIQUE monitoring_record/type |
 | DemoState | owner scope, selected scenario, revision, optional target tracking ID; isolated to the current demo user or guest browser session |
 
 Use JSON only for bounded values such as segment snapshots, forecast points, preferred airline codes, and notification payloads. Ownership, scheduling, uniqueness, and monetary baselines remain normal indexed columns.
+
+Foreign-key relationships must also preserve fare identity: a track's initial/latest quote and every updated quote or referenced prediction must belong to that track's FareOffer. A prediction's currency/basis derives from its reference FareQuote. Validate this invariant in the service transaction; a valid foreign key alone does not prove that two records describe the same fare.
 
 ### 4.2 Identity and uniqueness
 
@@ -168,7 +216,7 @@ The client receives a stable offer identity; it must not be able to submit an ar
 
 ### 5.3 Provider contract
 
-`search(criteria, clock, scenario)` returns a successful result with zero or more offers, or a typed provider exception. `quote(fare_key, clock, scenario)` returns a valid current total or a typed failure. Responses carry provider timestamp, fare basis version, and simulation revision.
+`search(criteria, clock, scenario)` returns a successful result with zero or more offers, or a typed provider exception. `quote(fare_key, clock, scenario)` returns a valid current total or a typed failure. Responses carry provider timestamp, fare basis version, and simulation revision. The application adapter normalizes the successful quote into a FareQuote with the requested display currency and shared conversion-rate snapshot, retaining the source USD amount. This realizes the sequence diagram's same-passengers/class/currency contract without requiring a live multi-currency provider.
 
 Validate provider responses as if they were external: positive finite prices, complete segment information, matching fare key, expected class/passengers, and plausible date ordering. A malformed response is a service failure, not an empty search result.
 
@@ -187,6 +235,16 @@ Show today's current fare separately. Exclude today from future predictions, and
 Round trips predict the total fare for both directions and all selected passengers. The outbound first departure limits the horizon. Return departure does not extend it.
 
 ### 6.2 Simulated ATOM adapter
+
+Follow the accepted sequence diagram for both a first prediction and a refresh:
+
+1. Validate the selected itinerary/fare basis and determine eligible future dates.
+2. If none remain, return prediction unavailable with no recommendation; no provider or ATOM call is necessary.
+3. Retrieve a fresh current total from the provider for that same itinerary, passenger count, and class, normalized to the request's display currency/rate snapshot. A previous search quote is historical context, not an automatic substitute for a failed current-price request.
+4. If the current fare is unavailable, return current price unavailable, a retry action, and no current recommendation. Retain any prior displayed result only as historical.
+5. Request eligible daily prices from ATOM; validate the response, calculate advice using that current quote, and return the chart/timestamp/disclaimer plus the applicable advice details.
+
+The accepted high-level activity diagram summarizes this flow. Its valid-prediction decision includes the sequence-level eligibility, current-fare, and forecast validation prerequisites; no diagram edit is needed. A manual forecast request does not advance monitoring baselines or create monitoring alerts.
 
 The adapter accepts the validated fare context, current source price, eligible dates, and explicit scenario revision. It returns daily source-price points, generated_at, and algorithm version. Use realistic deterministic falling, rising, and shallow U-shaped curves with bounded variations. No claim of trained-model accuracy is permitted.
 
@@ -269,7 +327,7 @@ Store notification events as structured source amounts and event type, not only 
 
 Tracking requires an authenticated user and a valid current provider quote. Capture initial price and tracking timestamp. Attempt an initial prediction; if unavailable, tracking still succeeds with current recommendation unavailable. A successful initial prediction establishes the starting recommendation baseline. First automatic update is due six hours after tracking begins.
 
-States: active, stopped by user, departed. An active row may additionally have current data, partial failure, or failed-update display state. Stop monitoring at the exact first-departure instant, not merely after the calendar date changes. Check departure before each run and again before commit.
+Domain states are **Active**, **Removed**, and **Departed**, matching the accepted state machine; persisted enum values may be `active`, `removed`, and `departed`. An Active row may additionally have current data, partial failure, or failed-update display conditions. Stop monitoring at the exact first-departure instant, not merely after the calendar date changes. Check departure before each run and again before commit. Removed is absent from the active tracking list; its recorded data and notifications remain historical. Retracking creates a new tracking period rather than moving the terminal Removed instance back to Active.
 
 The list shows initial tracked price, last successfully recorded price, latest valid historical recommendation, current recommendation availability, last successful price update, and last attempt result. Distinguish historical data from current advice. If the last successful observation is more than six hours old, flag it stale even if no new request has yet completed.
 
@@ -422,7 +480,7 @@ Response errors include `code`, safe `message`, and optional field errors. Use 4
 | ID | Design treatment | Evidence required and initial limitation |
 | --- | --- | --- |
 | NFR-01 | Bounded searches, no unnecessary provider fan-out, measured browser timings | Results within 5s at up to 500 concurrent users while provider responds within 2s. Local smoke timings do not establish concurrency compliance. |
-| NFR-02 | Bounded forecast and reusable price snapshot, measured browser timings | Predictions within 10s at up to 500 concurrent users with services <=2s/request. Same qualification applies. |
+| NFR-02 | Bounded forecast and one fresh matching quote per prediction operation, measured browser timings | Predictions within 10s at up to 500 concurrent users with services <=2s/request. Same qualification applies. |
 | NFR-03 | Salted scrypt hashes; parameter versioning | Inspect stored records; verify same password has different hashes; authenticate after restart. |
 | NFR-04 | One-origin serving and an optional documented local HTTPS configuration | Default localhost HTTP does not satisfy this requirement. Mark partial until trusted HTTPS is configured and browser traffic/cookie flags checked. Never silently equate localhost with HTTPS. |
 | NFR-05 | Owner-filtered backend queries; server sessions; no public outbox | Two-user tests across every account/preference/tracking/notification read and mutation, including forged IDs. |
@@ -496,7 +554,7 @@ A simulated clock in tests covers departure cutoff and six-hour waiting; the pre
 
 ## 16. Remaining ambiguities and proposed resolutions
 
-The revised SRS settles the major conflicts. The following details were not fixed by the SRS or user discussion. They are explicitly proposed here for review; they must not be presented as quoted SRS rules.
+The revised SRS and accepted diagrams settle the major conflicts and prediction request order. No behavioral conflict requiring a diagram revision was identified during reconciliation. The following details were not fixed by the SRS or user discussion. They are explicitly proposed here for review; they must not be presented as quoted SRS rules.
 
 | Topic | Proposed implementation decision | Effect |
 | --- | --- | --- |
@@ -517,7 +575,7 @@ Raise a new user decision only when implementation reveals a material product or
 
 ## 17. Delivery status and completion gates
 
-At the time of writing, only design previews and preliminary unimplemented project scaffolding exist. No requirement is claimed complete. This document and the [implementation plan](./implementation-plan.md) must precede functional implementation.
+At the 5 December 2026 reconciliation, only design previews and preliminary unimplemented project scaffolding exist. No requirement is claimed complete. All seven SRS diagrams are accepted unchanged, and their domain terms, prediction sequence, tracking lifecycle, and DFD responsibilities are mapped above. This document and the [implementation plan](./implementation-plan.md) precede functional implementation. The next implementation chunk is the foundation and approved English-only shell.
 
 Final delivery includes the working app, seeded routes/accounts/scenarios, a simple startup command, migration/seed instructions, automated checks, a demo walkthrough, source-and-test traceability, and simulation/limitation documentation. Data reset is an explicit optional command with a confirmation, never a startup side effect.
 

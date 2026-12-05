@@ -1,10 +1,27 @@
 # IFBA Implementation Plan
 
-Status: proposed execution plan; functional implementation paused pending design review.
+Status: reconciled with the accepted seven SRS diagrams; ready for Chunk 1 authorization.
 
 Date: 3 December 2026.
 
-This plan implements [the technical design specification](./specification.md), which follows Section 6 of the revised SRS and the user's agreed stack and visual choices. It delivers a complete academic demo in bounded chunks. Existing dependency manifests and the browser mockup are preliminary scaffolding, not completed phases.
+Last reconciled: 5 December 2026.
+
+This plan implements [the technical design specification](./specification.md), which follows Sections 6 and 7 of `IFBA_SRS_With_Diagrams.docx` and the user's agreed stack and visual choices. It delivers a complete academic demo in bounded chunks. Existing dependency manifests and the browser mockup are preliminary scaffolding, not completed phases.
+
+## 0. Completed design reconciliation
+
+All seven course diagrams are accepted unchanged. Section 6 was checked against the earlier revised SRS and its 29 functional and 8 non-functional requirements are unchanged. The specification now explicitly maps each diagram to backend/frontend responsibilities and maps conceptual classes to persistence/value objects.
+
+Implementation constraints from this reconciliation:
+
+- Use UserPreferences, FareQuote, TrackedItinerary, MonitoringRecord, PricePrediction, FlightSegment, FlightSearch, and PredictedDayPrice consistently with the accepted class model. Keep FareOffer only as the stable fare-basis helper; FareQuote is a separate immutable successful observation.
+- Persist initial and subsequent quote relationships, and independent price/prediction validity. Do not replace quote history with only one mutable current price.
+- Follow the accepted prediction sequence: eligible dates, fresh matching current quote, ATOM request, validation, then advice. Both initial and refresh requests use this order. A failed current quote cannot silently fall back to old search prices for current advice.
+- Preserve Active, Removed, and Departed tracking lifecycle states. Failure/staleness are data-quality conditions; retracking creates a new period.
+- Implement the DFD's six logical responsibilities using the existing modular-monolith services and its three logical stores using related tables in one SQLite database.
+- Preserve the course's use-case scope, high-level activity abstraction, and sequence notation. Do not reopen the rejected diagram refinements or add diagram-redrawing tasks.
+
+No functional application work was performed as part of this reconciliation. Source verification of the diagrams does not imply implementation or test completion.
 
 ## 1. Working agreement
 
@@ -84,7 +101,7 @@ Use only modules the implementation needs; do not create generic repository/serv
 Tasks:
 
 1. Reconcile the preliminary scaffold; check and lock compatible Python/Node dependency versions. Keep FastAPI, React/TypeScript/Vite, SQLite, Tailwind/shadcn, and Lucide as agreed.
-2. Create backend settings, database engine/session lifecycle, migration baseline, health endpoint, and clean application lifespan. Do not add a monitor until its service is implemented.
+2. Create backend settings, database engine/session lifecycle, migration baseline, health endpoint, and clean application lifespan. Use the reconciled domain naming when models are introduced. Do not add a monitor until its service is implemented.
 3. Create the frontend entry, route shell, typed API helper, error boundary, and central theme tokens. Use a shadcn component baseline with consistent Button/Input/Dialog/Sheet patterns.
 4. Match approved A: dark teal navigation, photographic banner, stacked search form geometry, coral actions, neutral result surfaces. Remove Arabic/RTL and sparkle motifs from implementation and label exploratory previews as references.
 5. Add a simple local development launcher with process cleanup, `.env.example` without secrets, ignored runtime paths, and first-run instructions. A fresh checkout must not rely on a developer's preexisting virtualenv.
@@ -102,7 +119,7 @@ Suggested commit: `chore: establish IFBA application foundation and travel theme
 Tasks:
 
 1. Seed supported airports, versioned routes/schedules, airline metadata, classes, and fixed demo FX constants.
-2. Implement deterministic schedule instances, stable offer identity, physical layover/date validation, full fare totals, and provider error contracts.
+2. Implement FlightSearch criteria, Itinerary and ordered FlightSegment values, stable FareOffer identity, immutable FareQuote snapshots, physical layover/date validation, full fare totals, and provider error contracts.
 3. Implement validated search/detail API schemas and responses. Distinguish provider empty, local filter-empty, and failed provider.
 4. Connect the form to the API; build result cards with both round-trip directions, local times, total fares, details, loading, failure/retry, and empty states.
 5. Add all filters and both directions of all sorts. Cancel or sequence overlapping searches.
@@ -122,11 +139,11 @@ Tasks:
 
 1. Implement the origin-local forecast horizon and one shared recommendation function.
 2. Build deterministic ATOM simulation with normal, rising, tied-minimum, malformed/unavailable, and near-departure fixtures.
-3. Add immutable forecast snapshots, timestamps, refresh behavior, consistent source/display amounts, and failure semantics.
+3. Add immutable PricePrediction snapshots referencing a FareQuote and containing validated PredictedDayPrice values. Implement timestamps, initial/refresh eligible-date → fresh-quote → ATOM ordering, consistent source/display amounts, and failure semantics. Keep manual prediction requests separate from monitoring baselines and alerts.
 4. Build the prominent price forecast panel and full details page. Include current total, earliest recommended date, savings, accessible chart/table, tooltip, disclaimer, and historical labeling after a failed refresh.
 5. Add only the demo controls needed to exercise current features; keep them in a separate labeled drawer.
 
-Checks: BI-01 through BI-07; exact source-cent comparisons; earliest tied minimum; empty horizon; seven-calendar-day maximum; origin-midnight/DST cases; total round-trip forecast; same FX version for all plotted amounts; failed refresh never produces current advice.
+Checks: BI-01 through BI-07; exact source-cent comparisons; earliest tied minimum; empty horizon; seven-calendar-day maximum; origin-midnight/DST cases; total round-trip forecast; same FX version for all plotted amounts; current-fare retrieval failure despite an earlier successful search; no provider/ATOM call for an empty horizon; failed refresh never produces current advice. Assert each prediction references the fresh matching FareQuote.
 
 Requirements: FR-01, FR-02, FR-03, FR-04, FR-05, FR-07, FR-08. Monitored reuse of FR-03 waits for Chunk 5. ATOM values remain simulated.
 
@@ -138,7 +155,7 @@ Suggested commit: `feat: add deterministic flight price intelligence`.
 
 Tasks:
 
-1. Implement account/preference/session/reset models and migrations. Add case-insensitive unique registration and salted scrypt hashing.
+1. Implement User, UserPreferences, and supporting session/reset models and migrations. Add case-insensitive unique registration and salted scrypt hashing.
 2. Add cookie-session authentication, login rotation, logout revocation, expiration, origin/CSRF checks, and owner-scoped access dependencies.
 3. Build registration/login, profile name/password, and preference screens. Validate all mutations server-side.
 4. Apply currency globally to search, comparison, prediction, savings, and later tracking. Prefill editable class/airline defaults for new searches.
@@ -157,8 +174,8 @@ Suggested commit: `feat: implement accounts sessions and travel preferences`.
 
 Tasks:
 
-1. Implement active-tracking uniqueness, initial successful quote capture, optional valid prediction baseline, untracking, retracking, and owner-scoped list endpoints.
-2. Implement the monitoring service with the shared recommendation function. Persist valid prices even when prediction fails; retain successful baselines across failures.
+1. Implement TrackedItinerary active-tracking uniqueness, initial FareQuote association, optional valid prediction baseline, untracking, retracking, and owner-scoped list endpoints. Persist Active/Removed/Departed states; retracking creates a new period.
+2. Implement the monitoring service with the shared recommendation function and independently valid MonitoringRecord/FareQuote/PricePrediction relationships. Persist valid prices even when prediction fails; retain successful baselines across failures.
 3. Add a lifespan-owned scheduler with persisted six-hour due times, anchored cadence, one catch-up observation after restart, and exact departure cutoff.
 4. Make runs transactional and idempotent with per-run observation and notification uniqueness. Serialize scheduler/manual writes and recheck track state before commit.
 5. Add price-drop and Wait-to-Book-Now notifications, independent future preference rules, read state, and retained event history after untracking.
