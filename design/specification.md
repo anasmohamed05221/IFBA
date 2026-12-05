@@ -419,6 +419,12 @@ Proposed tokens:
 
 Define tokens once in the Tailwind/shadcn theme. Use the same Button, Input, Select, Dialog, Sheet, Checkbox, Tabs, Badge, Table, Tooltip, and feedback patterns across modules. Build custom travel layouts from these components rather than mixing UI libraries. Avoid pill-shaped decoration for ordinary text. Do not rely on color or an icon alone to convey a recommendation.
 
+The IFBA brand mark must combine flight with intelligence: a price-forecast trajectory or monitoring concept. A luggage/suitcase mark is explicitly rejected. Two aircraft-based identity proposals are available in the main-screen review; the final choice remains a user decision. No sparkle or generic AI motif is permitted.
+
+The component kit owns visual styling and interactions. shadcn supplies behavior/accessibility primitives; its stock theme is not the product design. Use themed searchable airport pickers, calendar/date controls, passenger/class selection, and consistent focus, hover, pressed, selected, disabled, error, loading, and success states. The screen preview includes an initial custom control and motion demonstration; production components must use the actual chosen React kit rather than copying prototype DOM manipulation.
+
+Motion communicates state changes: 160–220ms menus and button states, 250–380ms screen/list transitions, and 600–850ms forecast updates where useful. Provide pending feedback for search/refresh, animate changed chart geometry and values, and acknowledge tracking and notification changes. Avoid continuous decorative motion, artificial delays in the working app, and replaying whole-page entrances for every small state update. Respect `prefers-reduced-motion` and preserve keyboard focus through updates.
+
 ### 11.2 Screen inventory
 
 | Route | Screen | Main actions and states |

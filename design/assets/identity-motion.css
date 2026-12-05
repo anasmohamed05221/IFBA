@@ -1,0 +1,70 @@
+/* IFBA theme and interaction layer, shared across the design review. */
+.brand-mark{color:#fff!important;display:flex;align-items:center}
+.brand-mark svg{height:39px!important;width:39px!important}
+.identity-option .brand-mark svg{height:32px!important;width:32px!important}
+.identity-options{display:flex;gap:9px;flex-shrink:0}
+.identity-option{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #bdcdd4;border-radius:6px;padding:8px 14px;color:#28414d;font-size:12px;transition:background .18s,border-color .18s,box-shadow .18s}
+.identity-option .brand-mark{color:#003342!important}
+.identity-option.active{border-color:#007580;background:#eaf4f4;box-shadow:inset 0 0 0 1px #007580}
+.identity-option strong{display:block;text-align:left;font-size:12px}
+.identity-option small{display:block;text-align:left;font-size:10px;color:#657d87;margin-top:4px}
+.motion-note{display:flex;align-items:center;gap:7px;color:#6b7d84;font-size:11px}
+.btn,.search-button,.flight-card,.track-card,.destination,.notice-icon,.sort-tabs button,.site-nav button,.search-fields,.search-fields input,.search-fields select{transition:background-color .18s,border-color .18s,box-shadow .2s,transform .2s,opacity .2s}
+.btn:hover,.search-button:hover{transform:translateY(-1px);box-shadow:0 4px 12px #00334216}
+.btn:active,.search-button:active{transform:translateY(1px);box-shadow:none}
+.flight-card:hover{border-color:#aac7cf;box-shadow:0 8px 25px #0033420b}
+.destination:hover{transform:translateY(-3px);box-shadow:0 8px 25px #00334212}
+.search-fields:focus-within{box-shadow:0 0 0 3px #c1e7e540}
+.site-nav button:hover{color:#fff;border-bottom-color:#a3ccd0}
+.sort-tabs button:hover{background:#f0f7f8}
+.flight-price .btn.primary{background:#d92e46;border-color:#d92e46}
+.is-refreshing svg{animation:ifba-spin .8s linear infinite}
+.is-refreshing{background:#edf5f5;color:#006f7a}
+.forecast-card.refreshing .chart-plot{opacity:.35;filter:blur(1px);transition:opacity .25s,filter .25s}
+.forecast-card.refreshing .recommendation-box{opacity:.6;transition:opacity .25s}
+.tracking-success{animation:ifba-track .4s cubic-bezier(.2,.8,.2,1)}
+.toast{animation:ifba-toast .25s cubic-bezier(.2,.8,.2,1)}
+.daily-table{animation:ifba-data .22s ease-out}
+.kit-select{border:0;background:transparent;min-width:0;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#34474e;font:inherit;font-size:15px;text-align:left;padding:0;min-height:35px}
+.kit-select svg{height:16px;width:16px;color:#78909a}
+.people-fields .kit-select{min-height:57px;padding:12px;border-bottom:1px solid #b9cdd3}
+.people-fields .kit-select:last-child{border-bottom:0}
+.account-form .kit-select{min-height:45px;border:1px solid #ccd8de;border-radius:5px;padding:11px;background:white;font-size:14px}
+.kit-select.select-sort{width:auto;border:1px solid #dde5e8;border-radius:4px;padding:9px 12px;background:white;font-size:12px}
+button.date-tile{border:0;background:#fff;border-right:1px solid #b9cdd3;color:#34474e}
+button.date-tile:last-child{border-right:0}
+.home-compact button.date-tile{background:#f4f7f8}
+.ifba-popover{position:fixed;z-index:90;width:332px;max-width:calc(100vw - 24px);max-height:380px;overflow:auto;background:#fff;color:#263e49;border:1px solid #d5e1e6;border-radius:9px;box-shadow:0 14px 45px #00334226;padding:9px;font-family:Arial,Helvetica,sans-serif}
+.popover-caption{font-size:12px;color:#73858d;padding:8px 9px 12px}
+.kit-airport-search{margin:0 5px 10px;display:flex;align-items:center;gap:8px;border:1px solid #bbd2d9;border-radius:5px;padding:9px 11px}
+.kit-airport-search svg{width:17px;height:17px;color:#7b959f}
+.kit-airport-search input{border:0;outline:0;min-width:0;width:100%;font-size:14px;color:#334c57}
+.kit-option{display:flex;align-items:center;gap:12px;border:0;background:white;border-radius:5px;width:100%;padding:12px 10px;text-align:left;font-size:14px;color:#354d59}
+.kit-option[hidden]{display:none}
+.kit-option:hover,.kit-option:focus-visible{background:#edf5f6}
+.kit-option[aria-selected=true]{color:#006f7a;background:#e9f4f4}
+.kit-option>.option-icon{display:grid;place-items:center;padding:7px;border-radius:5px;background:#edf3f5;color:#688b99}
+.kit-option>svg:last-child{margin-left:auto;width:17px;height:17px}
+.kit-option[aria-selected=true]>.option-icon{background:#dceeed;color:#007580}
+.calendar-caption{font-size:11px;color:#73858d;padding:6px 8px 12px}
+.calendar-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 3px 14px}
+.calendar-header strong{font-size:14px;font-weight:600}
+.calendar-nav{border:1px solid #dde6e9;border-radius:5px;background:#fff;width:32px;height:32px;display:grid;place-items:center;color:#4d727f}
+.calendar-nav svg{width:16px;height:16px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 3px}
+.calendar-grid .weekday{text-align:center;font-size:11px;color:#85969e;padding:7px 0 9px}
+.calendar-day{border:0;border-radius:5px;min-height:35px;font-size:13px;color:#3b5561;background:white}
+.calendar-day:hover{background:#e6f1f2;color:#006d7a}
+.calendar-day.selected{background:#007580;color:white}
+.calendar-day:disabled{color:#c7d0d5;opacity:1}
+.calendar-foot{font-size:10px;color:#86969d;text-align:center;border-top:1px solid #e5ecee;margin:13px 0 0;padding:12px 5px 5px;line-height:1.5}
+.skeleton-loading{position:relative;overflow:hidden;background:#e6eef1}
+.skeleton-loading:after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,#fff8,transparent);animation:ifba-shimmer 1.1s infinite}
+@keyframes ifba-spin{to{transform:rotate(360deg)}}
+@keyframes ifba-track{0%{transform:scale(.96)}65%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes ifba-toast{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+@keyframes ifba-data{from{opacity:.4}to{opacity:1}}
+@keyframes ifba-shimmer{to{transform:translateX(100%)}}
+@media(max-width:767px){.identity-options{width:100%;gap:7px}.identity-option{flex:1;padding:7px 9px;gap:6px}.identity-option strong{font-size:11px}.identity-option small{font-size:10px}.identity-option .brand-mark svg{width:28px!important;height:28px!important}.brand-mark svg{width:33px!important;height:33px!important}}
+@media(max-width:767px){.people-fields .kit-select{min-height:48px;padding:10px 12px;border:0}.people-fields .kit-select:first-child{border-right:1px solid #b9cdd3}.people-fields{min-width:0}.kit-select{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
