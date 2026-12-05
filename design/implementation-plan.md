@@ -25,9 +25,11 @@ No functional application work was performed as part of this reconciliation. Sou
 
 ## 1. Working agreement
 
-Before each implementation chunk, describe the concrete outcome in a few lines and wait for the user's **go**. Implement only that chunk, run its relevant checks, and handle staging and committing directly using the repository's configured user identity. Do not add assistant attribution, co-author trailers, or generated-by text. Report the commit and check results; do not ask the user to run Git commands or wait for them to say **committed**. The user's later instruction to handle Git supersedes that part of the earlier UI workflow. Do not push or rewrite shared history unless authorized.
+The user authorized continuous implementation on 5 December 2026 to minimize pauses before the presentation. Continue through the chunks without requesting a separate **go** for each; raise only material blockers or scope changes requiring a decision. Run relevant checks and handle staging and committing directly using the repository's configured user identity. Do not add assistant attribution, co-author trailers, or generated-by text. Report commits and check results; do not ask the user to run Git commands or wait for them to say **committed**. Do not push or rewrite shared history unless authorized.
 
 The user's request to write the specification and plan precedes this gate. It does not authorize skipping them. If a later instruction explicitly changes the chunk/review process, follow that newer instruction.
+
+Main-screen layouts are a user decision: present navigable HTML previews in the browser before building their production frontend equivalents. Review one screen at a time, preserving the approved Almosafer direction. Independent backend work may continue while a screen is awaiting feedback. The current review is [the main-screen preview](./main-screens.html).
 
 Keep functional behavior traceable to the revised requirement IDs. Update evidence after each chunk, including partial/simulated/unverified status. Do not repeatedly run broad tests after an unchanged passing implementation; broaden checks when changed behavior or failures justify it.
 
