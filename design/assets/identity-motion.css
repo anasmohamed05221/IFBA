@@ -2,6 +2,7 @@
 .brand-mark{color:#fff!important;display:flex;align-items:center}
 .brand-mark svg{height:39px!important;width:39px!important}
 .identity-option .brand-mark svg{height:32px!important;width:32px!important}
+.decision-content{flex-wrap:wrap}
 .identity-options{display:flex;gap:9px;flex-shrink:0}
 .identity-option{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #bdcdd4;border-radius:6px;padding:8px 14px;color:#28414d;font-size:12px;transition:background .18s,border-color .18s,box-shadow .18s}
 .identity-option .brand-mark{color:#003342!important}
@@ -67,4 +68,5 @@ button.date-tile:last-child{border-right:0}
 @keyframes ifba-shimmer{to{transform:translateX(100%)}}
 @media(max-width:767px){.identity-options{width:100%;gap:7px}.identity-option{flex:1;padding:7px 9px;gap:6px}.identity-option strong{font-size:11px}.identity-option small{font-size:10px}.identity-option .brand-mark svg{width:28px!important;height:28px!important}.brand-mark svg{width:33px!important;height:33px!important}}
 @media(max-width:767px){.people-fields .kit-select{min-height:48px;padding:10px 12px;border:0}.people-fields .kit-select:first-child{border-right:1px solid #b9cdd3}.people-fields{min-width:0}.kit-select{font-size:15px}}
+@media(max-width:480px){.identity-option{flex-direction:column;justify-content:center;gap:5px;padding:9px 5px}.identity-option strong{text-align:center;font-size:11px}.identity-option small{display:none}.identity-options{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
