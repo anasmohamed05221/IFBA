@@ -1679,7 +1679,7 @@ export default function App() {
             <Logo />
             <span className="brand-type">
               <span>IFBA</span>
-              <span className="brand-powered">Powered by Atom</span>
+              <span className="brand-powered">Powered by ATOM</span>
             </span>
           </a>
           <div className="header-tools">
