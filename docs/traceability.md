@@ -1,6 +1,6 @@
 # Revised SRS Implementation Traceability
 
-Baseline: Section 6 of `IFBA_SRS_With_Diagrams.docx`. The seven Section 7 course diagrams are accepted unchanged. All 29 functional and 8 non-functional identifiers are retained. FR-06, FR-25, and NFR-08 were merged in the SRS and are not separate checklist rows.
+Baseline: Section 6 of `IFBA_Software_Requirements_Specification.docx`. The seven Section 7 course diagrams are accepted unchanged. All 29 functional and 8 non-functional identifiers are retained. FR-06, FR-25, and NFR-08 were merged in the SRS and are not separate checklist rows.
 
 Status distinguishes implemented application logic from simulated external data. API evidence is in `backend/tests/test_app.py` and `backend/tests/test_flight_data.py`; frontend compilation is `npm run build`. A build/API pass does not establish every browser interaction or viewport. The [verification record](verification.md) states that boundary explicitly.
 
