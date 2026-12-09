@@ -1,6 +1,6 @@
 """Reference flight numbers; recurring demonstration templates, not live schedules.
 
-Provenance and explicit simulation boundaries: docs/flight-data.md.
+Reference sources and simulation boundaries: README.md (Simulation boundaries).
 Each row is (operating flight number, illustrative local departure, block minutes).
 Numbers are directional: return services are independently curated.
 """

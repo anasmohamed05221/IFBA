@@ -6,7 +6,7 @@ IFBA is a working academic web application that helps travelers compare flights,
 
 Built with **React, TypeScript, FastAPI, and SQLite**. Runs locally with one command; no API keys or paid services are required.
 
-![IFBA home screen with Cairo–Jeddah round-trip search, departure and return dates, travel class, and passenger controls](docs/screenshots/readme/home-screen.png)
+![IFBA home screen with Cairo–Jeddah round-trip search, departure and return dates, travel class, and passenger controls](assets/screenshots/home-screen.png)
 
 [Run locally](#run-locally) · [Explore the application](#explore-the-application) · [Try the demo](#try-the-demo) · [Development](#development) · [Documentation](#documentation)
 
@@ -43,7 +43,7 @@ The screenshots below come from the implementation section of the project SRS. T
 
 The price forecast is IFBA's central feature. Explore daily predicted fares, a **Book Now / Wait** recommendation, the suggested purchase date, and estimated savings for the selected passengers and itinerary. Refresh the forecast, inspect its generation timestamp, or open the exact daily-price data.
 
-![Daily price forecast showing a Wait recommendation, the lowest predicted fare, suggested purchase date, and estimated savings](docs/screenshots/readme/price-forecast.png)
+![Daily price forecast showing a Wait recommendation, the lowest predicted fare, suggested purchase date, and estimated savings](assets/screenshots/price-forecast.png)
 
 The ATOM adapter produces consistent simulated forecasts. When predictions are unavailable or no eligible purchase dates remain before departure, the application withholds current advice instead of inventing a recommendation.
 
@@ -56,11 +56,11 @@ Search one-way or round-trip itineraries across six curated airports and eight r
 
 **Search results:** filters, sorting, flight numbers, and itinerary totals.
 
-![Flight results with airline and stop filters, sorting, EgyptAir flight numbers, schedules, and a total round-trip fare](docs/screenshots/readme/search-results.png)
+![Flight results with airline and stop filters, sorting, EgyptAir flight numbers, schedules, and a total round-trip fare](assets/screenshots/search-results.png)
 
 **Comparison:** selected flights displayed side by side with their fares, flight numbers, duration, and schedules. On phones, comparison summaries stack vertically.
 
-![EgyptAir, Saudia, and flynas itineraries compared by total fare, flight numbers, journey duration, schedules, and stops](docs/screenshots/readme/flight-comparison.png)
+![EgyptAir, Saudia, and flynas itineraries compared by total fare, flight numbers, journey duration, schedules, and stops](assets/screenshots/flight-comparison.png)
 
 </details>
 
@@ -75,11 +75,11 @@ Price-drop and Wait-to-Book-Now alerts appear in the notification history, respe
 
 **Tracked flights:** saved itinerary, fare baseline, latest price, and booking advice.
 
-![Tracked Cairo–Jeddah itinerary showing its initial and latest total fare, a Wait recommendation, and last update](docs/screenshots/readme/tracked-flights.png)
+![Tracked Cairo–Jeddah itinerary showing its initial and latest total fare, a Wait recommendation, and last update](assets/screenshots/tracked-flights.png)
 
 **Notifications:** an in-app price-drop alert with a link back to its flight.
 
-![Notification history showing a Cairo–Jeddah price-drop alert and controls to view the flight or mark notifications read](docs/screenshots/readme/notifications.png)
+![Notification history showing a Cairo–Jeddah price-drop alert and controls to view the flight or mark notifications read](assets/screenshots/notifications.png)
 
 </details>
 
@@ -90,7 +90,7 @@ Register, sign in and out, update your profile, change or recover your password,
 <details>
 <summary><strong>View travel and notification preferences</strong></summary>
 
-<img src="docs/screenshots/readme/account-preferences.png" alt="Account settings for preferred currency, travel class, airlines, and separate price-drop and booking-recommendation notification toggles" width="650">
+<img src="assets/screenshots/account-preferences.png" alt="Account settings for preferred currency, travel class, airlines, and separate price-drop and booking-recommendation notification toggles" width="650">
 
 </details>
 
@@ -102,7 +102,7 @@ Register, sign in and out, update your profile, change or recover your password,
 4. **Trigger alerts:** open **Demo controls → Price drop → Run monitoring now**. Then choose **Rising prices / Book Now** and run again. Open **Notifications** to inspect both alert types.
 5. **Show preferences and isolation:** change the currency or alert settings, then sign in as the second demo user to show that saved tracking and notifications belong to each account.
 
-Return Demo controls to **Normal service** when finished. Use **Flight provider unavailable** and **Prediction unavailable** to demonstrate failure handling. The [full presentation walkthrough](docs/demo-guide.md) covers these scenarios, password recovery, and persistence.
+Return Demo controls to **Normal service** when finished. Use **Flight provider unavailable** and **Prediction unavailable** to demonstrate failure handling. Restart the server to demonstrate persistence, or follow the password recovery steps below.
 
 ## How it is built
 
@@ -127,7 +127,7 @@ After initial setup, run the API tests and frontend checks from the repository r
 npm --prefix frontend run build
 ```
 
-The tests cover application behavior including account ownership, password-reset tokens, monitoring, and persistence after an abrupt restart. The frontend build runs TypeScript checks and compiles the application. See the [verification record](docs/verification.md) for recorded results and browser checks.
+The tests cover application behavior including account ownership, password-reset tokens, monitoring, and persistence after an abrupt restart. The frontend build runs TypeScript checks and compiles the application.
 
 For frontend hot reload, use two terminals from the repository root:
 
@@ -157,16 +157,17 @@ uv pip install --python .venv/bin/python -r backend/requirements.lock
 
 For a virtual environment created with Python's `venv` and pip, use `.venv/bin/python -m pip install -r backend/requirements.lock` instead.
 
+## Simulation boundaries
+
+- **Flight data:** airport codes, airline names, and flight numbers are curated references. Recurring schedules, operating dates, fares, seat availability, and cabin availability are simulated rather than live airline quotes. The catalog is in `backend/app/schedules.py`; its route references were reviewed on 5 December 2026 using sources including [Cairo–Jeddah services](https://www.flightsfrom.com/CAI-JED) and [return services](https://www.flightsfrom.com/JED-CAI). Reference numbers do not guarantee operation on a future date.
+- **ATOM and currency:** forecasts use deterministic local simulations rather than a trained ATOM model. Currency conversion uses fixed demonstration rates, not live exchange rates. These simulations do not establish real-world prediction accuracy.
+- **Monitoring:** automatic checks need the backend to be running. After downtime, the scheduler performs a catch-up observation rather than inventing missed price history. Run one application worker for this local demonstration.
+
+The default local run uses HTTP. Production HTTPS compliance, performance with 500 concurrent users, and 99.5% monthly availability have not been verified.
+
 ## Documentation
 
-| Document                                                           | Contents                                               |
-| ------------------------------------------------------------------ | ------------------------------------------------------ |
-| [Presentation walkthrough](docs/demo-guide.md)                     | Demonstration flows, controls, and discussion points   |
-| [Technical specification](design/specification.md)                 | Architecture, data model, screens, and business rules  |
-| [Implementation plan](design/implementation-plan.md)               | Delivery phases and implementation status              |
-| [Requirements traceability](docs/traceability.md)                  | Requirement-to-code and test checklist                 |
-| [Flight data provenance](docs/flight-data.md)                      | Airline, route, and flight-number references           |
-| [Simulations and limitations](docs/simulations-and-limitations.md) | External-service behavior and demonstration boundaries |
-| [Verification record](docs/verification.md)                        | Automated checks, browser verification, and limits     |
+The `docs/` directory is reserved for the final course SRS. README screenshots are kept separately in `assets/screenshots/`.
 
-The default local run uses HTTP. Production HTTPS compliance, performance with 500 concurrent users, and 99.5% monthly availability have not been verified. Simulated fares and forecasts do not establish real-world prediction accuracy or live flight availability.
+- [Technical specification](design/specification.md): architecture, data model, screens, and business rules.
+- [Implementation plan](design/implementation-plan.md): delivery phases and implementation status.

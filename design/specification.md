@@ -1,6 +1,6 @@
 # IFBA Technical Design Specification
 
-Status: implemented academic demonstration; verification evidence and remaining limits are recorded in `docs/verification.md`.
+Status: implemented academic demonstration. Runtime instructions, checks, and simulation boundaries are documented in `README.md`.
 
 Date: 3 December 2026.
 
@@ -598,4 +598,4 @@ The application is implemented with the agreed FastAPI, React/TypeScript/Vite, S
 
 Search now covers all 15 corridors between the six airports in both directions, with eight actual airlines and curated service numbers. The schedule catalog is a recurring demonstration fixture, not a current inventory feed. Operating days are simplified to recurring templates; future-day operation is not verified. Low-cost carriers have Economy only, Premium Economy is restricted to DXB–LHR, and available cabins depend on route/operator. Same-carrier hub connections use actual catalog legs and 90–300 minute layovers. Same-day returns require a two-hour destination stay. These realism corrections supersede unrestricted cabin multipliers and generated flight numbers in the initial implementation proposal. Historical tracked snapshots are retained unchanged.
 
-All four functional modules have working API and UI flows. See `docs/traceability.md` for all 29 functional and eight non-functional rows, `docs/flight-data.md` for references, and `docs/verification.md` for the actual executed checks. Monthly availability, 500-user capacity, default HTTP's HTTPS compliance, and the complete viewport matrix remain unverified or partial as stated there.
+All four functional modules have working API and UI flows. See `README.md` for the test commands, flight reference sources, and simulation boundaries. Monthly availability, 500-user capacity, HTTPS compliance, and the complete viewport matrix remain unverified or partial. The final course SRS belongs in `docs/`.
